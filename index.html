@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Match - Partagez votre musique en live</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Écran d'accueil -->
+    <div id="home-screen" class="screen active">
+        <div class="container">
+            <h1>MUSIC MATCH</h1>
+            <p class="subtitle">Partagez votre musique en live</p>
+            <div class="buttons">
+                <button id="create-room-btn" class="btn-primary">Créer une room</button>
+                <button id="join-room-btn" class="btn-secondary">Rejoindre une room</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran création de room -->
+    <div id="create-screen" class="screen">
+        <div class="container">
+            <h2>Votre room est prête</h2>
+            <div class="room-code-display">
+                <p>Code de la room :</p>
+                <div class="code-box">
+                    <span id="room-code"></span>
+                    <button id="copy-code-btn" class="btn-icon">📋</button>
+                </div>
+            </div>
+            <p class="waiting-text">En attente d'un invité...</p>
+            <div class="connection-status" id="connection-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Non connecté</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran rejoindre room -->
+    <div id="join-screen" class="screen">
+        <div class="container">
+            <h2>Rejoindre une room</h2>
+            <input type="text" id="join-code-input" placeholder="Entrez le code de la room" maxlength="6">
+            <button id="join-submit-btn" class="btn-primary">Rejoindre</button>
+            <button id="back-btn" class="btn-secondary">Retour</button>
+        </div>
+    </div>
+
+    <!-- Écran sélection de chansons -->
+    <div id="selection-screen" class="screen">
+        <div class="container">
+            <h2>Choisissez vos chansons</h2>
+            
+            <div class="file-upload-zone">
+                <input type="file" id="file-input" accept="audio/*" multiple style="display: none;">
+                <button id="browse-files-btn" class="btn-primary">📁 Parcourir mes fichiers</button>
+            </div>
+
+            <div class="songs-section">
+                <h3>Mes chansons sélectionnées (<span id="my-songs-count">0</span>)</h3>
+                <div id="my-songs-list" class="songs-list"></div>
+            </div>
+
+            <div class="other-user-status">
+                <p id="other-user-ready-status">L'autre utilisateur sélectionne ses chansons...</p>
+            </div>
+
+            <button id="start-session-btn" class="btn-primary" disabled>Démarrer la session</button>
+        </div>
+    </div>
+
+    <!-- Écran principal (player) -->
+    <div id="player-screen" class="screen">
+        <div class="player-container">
+            <!-- User 1 (gauche) -->
+            <div class="user-column" id="user1-column">
+                <div class="user-info">
+                    <p class="username" id="user1-name">Vous</p>
+                </div>
+                <div class="profile-wrapper" id="user1-profile">
+                    <div class="profile-pic">
+                        <span class="profile-icon">🎵</span>
+                    </div>
+                    <div class="reaction-bubble" id="user1-reaction"></div>
+                </div>
+                <div class="now-playing" id="user1-nowplaying">
+                    <p class="status-text">En attente...</p>
+                </div>
+                <div class="controls">
+                    <button id="user1-add-song" class="btn-small">+ Ajouter une chanson</button>
+                </div>
+            </div>
+
+            <!-- Séparateur central -->
+            <div class="divider"></div>
+
+            <!-- User 2 (droite) -->
+            <div class="user-column" id="user2-column">
+                <div class="user-info">
+                    <p class="username" id="user2-name">Invité</p>
+                </div>
+                <div class="profile-wrapper" id="user2-profile">
+                    <div class="profile-pic">
+                        <span class="profile-icon">🎵</span>
+                    </div>
+                    <div class="reaction-bubble" id="user2-reaction"></div>
+                </div>
+                <div class="now-playing" id="user2-nowplaying">
+                    <p class="status-text">En attente...</p>
+                </div>
+                <div class="controls">
+                    <button id="user2-add-song" class="btn-small">+ Ajouter une chanson</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panneau de réactions -->
+        <div class="reactions-panel" id="reactions-panel">
+            <button class="reaction-btn" data-reaction="🔥 J'adore">🔥 J'adore</button>
+            <button class="reaction-btn" data-reaction="👍 Excellent">👍 Excellent</button>
+            <button class="reaction-btn" data-reaction="😍 Sublime">😍 Sublime</button>
+            <button class="reaction-btn" data-reaction="🎶 Banger">🎶 Banger</button>
+            <button class="reaction-btn" data-reaction="🤔 Intéressant">🤔 Intéressant</button>
+        </div>
+
+        <!-- Boutons de contrôle -->
+        <div class="bottom-controls">
+            <button id="show-reactions-btn" class="btn-secondary">💬 Réactions</button>
+            <button id="quit-room-btn" class="btn-danger">Quitter la room</button>
+        </div>
+
+        <!-- Audio players (cachés) -->
+        <audio id="local-audio" style="display: none;"></audio>
+        <audio id="remote-audio" style="display: none;"></audio>
+    </div>
+
+    <!-- Écran historique -->
+    <div id="history-screen" class="screen">
+        <div class="container">
+            <h2>Session terminée</h2>
+            <div class="session-info">
+                <p>📅 <span id="session-date"></span></p>
+                <p>⏱️ Durée : <span id="session-duration"></span></p>
+            </div>
+            <div class="history-list">
+                <h3>🎵 Chansons jouées :</h3>
+                <div id="songs-history"></div>
+            </div>
+            <button id="close-history-btn" class="btn-primary">Fermer</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

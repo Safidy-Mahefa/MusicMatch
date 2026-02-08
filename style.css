@@ -1,0 +1,608 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Gestion des écrans */
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Typographie */
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    color: #b0b0b0;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 3rem;
+}
+
+/* Boutons */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-secondary, .btn-danger, .btn-small, .btn-icon {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.btn-primary {
+    background: #4a9eff;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #3a8eef;
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #2a2a2a;
+    color: #e0e0e0;
+    border: 1px solid #444;
+}
+
+.btn-secondary:hover {
+    background: #333;
+    border-color: #555;
+}
+
+.btn-danger {
+    background: #ff4a4a;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #ef3a3a;
+}
+
+.btn-small {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-icon {
+    padding: 0.5rem;
+    width: auto;
+    background: transparent;
+    font-size: 1.2rem;
+}
+
+.btn-icon:hover {
+    background: #333;
+}
+
+/* Code de room */
+.room-code-display {
+    margin: 2rem 0;
+}
+
+.code-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+}
+
+.code-box span {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3rem;
+    color: #4a9eff;
+    font-family: 'Courier New', monospace;
+}
+
+.waiting-text {
+    color: #888;
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+/* Statut de connexion */
+.connection-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 0.8rem;
+    background: #2a2a2a;
+    border-radius: 8px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff4a4a;
+    animation: pulse 2s infinite;
+}
+
+.connection-status.connected .status-dot {
+    background: #4aff4a;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Input */
+input[type="text"] {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    background: #2a2a2a;
+    border: 2px solid #444;
+    border-radius: 8px;
+    color: #e0e0e0;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #4a9eff;
+}
+
+/* Sélection de chansons */
+.file-upload-zone {
+    margin: 2rem 0;
+}
+
+.songs-section {
+    background: #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.songs-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.song-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: #1a1a1a;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.song-item:last-child {
+    margin-bottom: 0;
+}
+
+.song-info {
+    flex: 1;
+}
+
+.song-title {
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.2rem;
+}
+
+.song-artist {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.remove-song-btn {
+    background: transparent;
+    border: none;
+    color: #ff4a4a;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.2rem 0.5rem;
+}
+
+.remove-song-btn:hover {
+    color: #ff6a6a;
+}
+
+.other-user-status {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #2a2a2a;
+    border-radius: 8px;
+    color: #888;
+}
+
+.other-user-status.ready {
+    color: #4aff4a;
+}
+
+/* Écran player */
+.player-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 80vh;
+    align-items: center;
+    padding: 2rem;
+}
+
+.divider {
+    width: 2px;
+    height: 80%;
+    background: linear-gradient(to bottom, transparent, #444, transparent);
+}
+
+.user-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.user-info {
+    text-align: center;
+}
+
+.username {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #b0b0b0;
+}
+
+/* Photo de profil */
+.profile-wrapper {
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.profile-wrapper.playing {
+    transform: scale(1.2);
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.profile-wrapper.playing .profile-pic {
+    box-shadow: 0 0 30px rgba(74, 158, 255, 0.5);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(74, 158, 255, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(74, 158, 255, 0.8); }
+}
+
+.profile-icon {
+    user-select: none;
+}
+
+/* Bulle de réaction */
+.reaction-bubble {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    background: #2a2a2a;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+    border: 2px solid #444;
+    z-index: 10;
+}
+
+.reaction-bubble.show {
+    opacity: 1;
+    transform: scale(1);
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Lecture en cours */
+.now-playing {
+    text-align: center;
+    min-height: 80px;
+}
+
+.status-text {
+    color: #666;
+    font-style: italic;
+}
+
+.song-playing {
+    color: #4a9eff;
+    font-weight: 500;
+}
+
+.now-playing .song-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+.now-playing .song-artist {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.playing-indicator {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #4a9eff;
+    font-size: 0.85rem;
+}
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4a9eff;
+    width: 0%;
+    transition: width 0.5s linear;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Panneau de réactions */
+.reactions-panel {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #2a2a2a;
+    padding: 1rem;
+    border-radius: 12px;
+    display: flex;
+    gap: 0.5rem;
+    border: 2px solid #444;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.reactions-panel.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.reaction-btn {
+    padding: 0.6rem 1rem;
+    background: #1a1a1a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.reaction-btn:hover {
+    background: #333;
+    border-color: #4a9eff;
+    transform: translateY(-2px);
+}
+
+/* Contrôles du bas */
+.bottom-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+}
+
+/* Historique */
+.session-info {
+    background: #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.session-info p {
+    margin-bottom: 0.5rem;
+    color: #b0b0b0;
+}
+
+.history-list {
+    background: #2a2a2a;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 1rem;
+    background: #1a1a1a;
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+}
+
+.history-item:last-child {
+    margin-bottom: 0;
+}
+
+.history-song-title {
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+.history-user {
+    font-size: 0.9rem;
+    color: #4a9eff;
+    margin-bottom: 0.3rem;
+}
+
+.history-reactions {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .player-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .divider {
+        display: none;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .profile-pic {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+    }
+    
+    .reactions-panel {
+        flex-direction: column;
+        width: 90%;
+        max-width: 300px;
+    }
+    
+    .bottom-controls {
+        flex-direction: column;
+        width: 90%;
+        max-width: 300px;
+    }
+}
